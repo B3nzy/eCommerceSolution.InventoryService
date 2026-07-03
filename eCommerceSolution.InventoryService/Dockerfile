@@ -12,16 +12,16 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["eCommerceSolution.InventoryService/eCommerceSolution.InventoryService.csproj", "eCommerceSolution.InventoryService/"]
+COPY ["eCommerceSolution.InventoryService/eCommerceSolution.InventoryService/eCommerceSolution.InventoryService.csproj", "eCommerceSolution.InventoryService/"]
 RUN dotnet restore "./eCommerceSolution.InventoryService/eCommerceSolution.InventoryService.csproj"
 COPY . .
 WORKDIR "/src/eCommerceSolution.InventoryService"
-RUN dotnet build "./eCommerceSolution.InventoryService.csproj" -c $BUILD_CONFIGURATION -o /app/build
+RUN dotnet build "./eCommerceSolution.InventoryService/eCommerceSolution.InventoryService.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 # This stage is used to publish the service project to be copied to the final stage
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./eCommerceSolution.InventoryService.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./eCommerceSolution.InventoryService/eCommerceSolution.InventoryService.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 # This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
 FROM base AS final
