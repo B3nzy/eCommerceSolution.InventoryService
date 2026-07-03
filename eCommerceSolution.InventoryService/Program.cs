@@ -14,7 +14,13 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
         builder.Configuration.GetConnectionString("MSSQLConnection")));
 
 
+// Register MediatR services
+builder.Services.AddMediatR(cfg =>
+{
+    cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
+});
 
+// Register MassTransit services
 builder.Services.AddMassTransit(config =>
 {
     // 🔥 Tell MassTransit to scan this entire project and register EVERY consumer it finds!
