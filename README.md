@@ -29,11 +29,11 @@ A decoupled, event-driven **Inventory Management Microservice** built with .NET 
 * [Docker Desktop](https://www.docker.com/products/docker-desktop/) (For running localized infrastructure)
 
 ### 1. Run Infrastructure via Docker
-Ensure you have a running instance of RabbitMQ and MS SQL Server. You can launch them using Docker:
+Ensure you have a running instance of RabbitMQ and MS SQL Server. If you are running this service locally outside of the main `docker-compose` ecosystem, you can launch isolated instances using Docker:
 
 ```bash
 # Run RabbitMQ with Management Plugin
 docker run -d --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
 
-# Run MS SQL Server
-docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=YourStrongPassword!" -p 1433:1433 -d [mcr.microsoft.com/mssql/server:2022-latest](https://mcr.microsoft.com/mssql/server:2022-latest)
+# Run MS SQL Server (Mapped to port 1434 to prevent conflicts with the Product DB)
+docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=MangoSecurePassword47!" -p 1434:1433 -d [mcr.microsoft.com/mssql/server:2025-latest](https://mcr.microsoft.com/mssql/server:2025-latest)
